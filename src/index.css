@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bodoni Moda', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --brand-black: #000000;
+    --brand-ink: #141414;
+    --brand-charcoal: #292929;
+    --brand-surface: #f6f6f6;
+    --brand-border: #e5e5e5;
+    --brand-muted: #555555;
+    --brand-sale: #bf3334;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--brand-ink);
+    background-color: #ffffff;
+  }
+
+  h1, .font-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Vonder-inspired Scroll & Hover Isolation System for Option 2 About Us */
+.vonder-word {
+  opacity: var(--word-opacity, 0.15);
+  transition: opacity 0.3s ease;
+}
+
+.vonder-hover-word {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+@media (min-width: 768px) {
+  .vonder-paragraph:has(.vonder-hover-word:hover) .vonder-word {
+    opacity: 0.15 !important;
+  }
+
+  .vonder-paragraph:has(.vonder-hover-word:hover) .vonder-hover-word:hover,
+  .vonder-paragraph:has(.vonder-hover-word:hover) .vonder-hover-word:hover * {
+    opacity: 1 !important;
+  }
+
+  .vonder-paragraph:has([data-group='film']:hover) [data-group='film'] {
+    opacity: 1 !important;
+  }
+
+  .vonder-paragraph:has([data-group='film']:hover) .vonder-play-chip {
+    background-color: #000000;
+    color: #ffffff;
+    opacity: 1 !important;
+  }
+
+  .vonder-paragraph:has([data-group='heritage']:hover) [data-group='heritage'] {
+    opacity: 1 !important;
+  }
+
+  .vonder-paragraph:has([data-group='collection']:hover) [data-group='collection'] {
+    opacity: 1 !important;
+  }
+}
+
