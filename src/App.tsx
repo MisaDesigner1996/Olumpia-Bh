@@ -43,7 +43,8 @@ export default function App() {
 
   const heroRef = useRef<HTMLElement>(null);
   const newArrivalsRef = useRef<HTMLDivElement>(null);
-  const catalogSliderRef = useRef<HTMLDivElement>(null);
+  const catalogRow1Ref = useRef<HTMLDivElement>(null);
+  const catalogRow2Ref = useRef<HTMLDivElement>(null);
   const catalogRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -68,9 +69,8 @@ export default function App() {
     setActiveDepartment(dept);
     setActiveType(type);
     setActiveSubFilter(subCategory || null);
-    if (catalogSliderRef.current) {
-      catalogSliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-    }
+    catalogRow1Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
+    catalogRow2Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
     if (dept !== 'All' || subCategory || type !== 'All') {
       setTimeout(() => {
         catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -169,6 +169,16 @@ export default function App() {
 
     return list;
   }, [activeDepartment, activeType, activeSubFilter, catalogSearch, sortBy]);
+
+  const catalogRow1Products = useMemo(
+    () => filteredProducts.filter((_, idx) => idx % 2 === 0),
+    [filteredProducts]
+  );
+
+  const catalogRow2Products = useMemo(
+    () => filteredProducts.filter((_, idx) => idx % 2 === 1),
+    [filteredProducts]
+  );
 
   const scrollTrack = (ref: React.RefObject<HTMLDivElement | null>, dir: 'left' | 'right') => {
     if (!ref.current) return;
@@ -526,40 +536,29 @@ export default function App() {
             </div>
           </section>
 
-          {/* 5. NEW ARRIVALS HORIZONTAL SLIDER WITH NAVIGATION ARROWS */}
-          <section id="new-arrivals" className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
-            <RevealBlock className="flex items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#848484]">
-                  ADIDAS LATEST STYLES
-                </p>
-                <AnimatedTitle
-                  as="h2"
-                  lines={['NEW ARRIVALS']}
-                  className="mt-1 font-editorial uppercase text-3xl sm:text-4xl tracking-[0.02em] text-[#141414]"
-                />
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(newArrivalsRef, 'left')}
-                  aria-label="Scroll New Arrivals left"
-                  className="w-10 h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(newArrivalsRef, 'right')}
-                  aria-label="Scroll New Arrivals right"
-                  className="w-10 h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+          {/* 5. NEW ARRIVALS HORIZONTAL SLIDER WITH SIDE LEFT/RIGHT ARROWS */}
+          <section id="new-arrivals" className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12">
+            <RevealBlock className="mb-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#848484]">
+                ADIDAS LATEST STYLES
+              </p>
+              <AnimatedTitle
+                as="h2"
+                lines={['NEW ARRIVALS']}
+                className="mt-1 font-editorial uppercase text-3xl sm:text-4xl tracking-[0.02em] text-[#141414]"
+              />
             </RevealBlock>
 
             <div className="relative">
+              <button
+                type="button"
+                onClick={() => scrollTrack(newArrivalsRef, 'left')}
+                aria-label="Scroll New Arrivals left"
+                className="absolute left-1 sm:left-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
               <div
                 ref={newArrivalsRef}
                 className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
@@ -579,6 +578,15 @@ export default function App() {
                   </div>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={() => scrollTrack(newArrivalsRef, 'right')}
+                aria-label="Scroll New Arrivals right"
+                className="absolute right-1 sm:right-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
 
             <div className="mt-8 text-center">
@@ -596,10 +604,10 @@ export default function App() {
           <section
             ref={catalogRef}
             id="catalog"
-            className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16 scroll-mt-24"
+            className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 scroll-mt-24"
           >
-            <div className="border-t border-[#e5e5e5] pt-12">
-              <RevealBlock className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div className="border-t border-[#e5e5e5] pt-8">
+              <RevealBlock className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#bf3334]">
                     OLYMPIA SPORTS BAHRAIN CATALOG
@@ -623,9 +631,9 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Search, Sort & Horizontal Navigation Arrows */}
-                <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
-                  <div className="relative col-span-2 sm:col-span-1">
+                {/* Search & Sort */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+                  <div className="relative">
                     <Search className="w-3.5 h-3.5 text-[#848484] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="search"
@@ -654,26 +662,6 @@ export default function App() {
                       <option value="price-desc">Price: High to Low</option>
                     </select>
                   </div>
-
-                  {/* Section Horizontal Slider Navigation Arrows */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => scrollTrack(catalogSliderRef, 'left')}
-                      aria-label="Scroll Special Offers & Featured Collection left"
-                      className="w-9 h-9 sm:w-10 sm:h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollTrack(catalogSliderRef, 'right')}
-                      aria-label="Scroll Special Offers & Featured Collection right"
-                      className="w-9 h-9 sm:w-10 sm:h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
                 </div>
               </RevealBlock>
 
@@ -689,7 +677,8 @@ export default function App() {
                       onClick={() => {
                         setActiveDepartment(dept);
                         setActiveSubFilter(null);
-                        catalogSliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                        catalogRow1Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                        catalogRow2Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
                       }}
                       className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-colors border ${
                         activeDepartment === dept
@@ -709,7 +698,8 @@ export default function App() {
                       type="button"
                       onClick={() => {
                         setActiveType(type);
-                        catalogSliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                        catalogRow1Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                        catalogRow2Ref.current?.scrollTo({ left: 0, behavior: 'smooth' });
                       }}
                       className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap shrink-0 transition-colors ${
                         activeType === type
@@ -723,7 +713,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 2-Row Horizontal Sliding Product Track (Consistent Card Widths, Spacing & Alignment) */}
+              {/* Two Separate Independently Scrollable Horizontal Product Rows */}
               {filteredProducts.length === 0 ? (
                 <div className="py-16 text-center bg-[#f6f6f6] border border-[#efefef]">
                   <p className="text-sm font-medium text-[#141414]">
@@ -743,23 +733,90 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <div className="relative">
-                  <div
-                    ref={catalogSliderRef}
-                    className="grid grid-rows-2 grid-flow-col auto-cols-[64vw] sm:auto-cols-[245px] lg:auto-cols-[265px] gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
-                  >
-                    {filteredProducts.map((product) => (
-                      <div key={product.id} className="h-full snap-start">
-                        <ProductCard
-                          product={product}
-                          isWishlisted={wishlist.includes(product.id)}
-                          onToggleWishlist={handleToggleWishlist}
-                          onSelectProduct={setSelectedProduct}
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      </div>
-                    ))}
+                <div className="space-y-6">
+                  {/* Independent Row 1 */}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => scrollTrack(catalogRow1Ref, 'left')}
+                      aria-label="Scroll Special Offers Row 1 left"
+                      className="absolute left-1 sm:left-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    <div
+                      ref={catalogRow1Ref}
+                      className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+                    >
+                      {catalogRow1Products.map((product) => (
+                        <div
+                          key={product.id}
+                          className="w-[64vw] max-w-[235px] sm:max-w-none sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
+                        >
+                          <ProductCard
+                            product={product}
+                            isWishlisted={wishlist.includes(product.id)}
+                            onToggleWishlist={handleToggleWishlist}
+                            onSelectProduct={setSelectedProduct}
+                            onQuickAdd={handleQuickAdd}
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => scrollTrack(catalogRow1Ref, 'right')}
+                      aria-label="Scroll Special Offers Row 1 right"
+                      className="absolute right-1 sm:right-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
                   </div>
+
+                  {/* Independent Row 2 */}
+                  {catalogRow2Products.length > 0 && (
+                    <div className="relative">
+                      <button
+                        type="button"
+                        onClick={() => scrollTrack(catalogRow2Ref, 'left')}
+                        aria-label="Scroll Special Offers Row 2 left"
+                        className="absolute left-1 sm:left-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      <div
+                        ref={catalogRow2Ref}
+                        className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+                      >
+                        {catalogRow2Products.map((product) => (
+                          <div
+                            key={product.id}
+                            className="w-[64vw] max-w-[235px] sm:max-w-none sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
+                          >
+                            <ProductCard
+                              product={product}
+                              isWishlisted={wishlist.includes(product.id)}
+                              onToggleWishlist={handleToggleWishlist}
+                              onSelectProduct={setSelectedProduct}
+                              onQuickAdd={handleQuickAdd}
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => scrollTrack(catalogRow2Ref, 'right')}
+                        aria-label="Scroll Special Offers Row 2 right"
+                        className="absolute right-1 sm:right-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white/95 transition-colors"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

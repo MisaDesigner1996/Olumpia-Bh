@@ -71,13 +71,13 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
     const normalized = prefersReduced
       ? 1
       : isMobile
-      ? Math.min(1, Math.max(0, (progress - 0.02) / 0.34))
-      : Math.min(1, Math.max(0, (progress - 0.06) / 0.72));
+      ? Math.min(1, Math.max(0, progress / 0.85))
+      : Math.min(1, Math.max(0, progress / 0.9));
 
     wordRefs.current.forEach((el, idx) => {
       if (!el) return;
-      const start = (idx / TOTAL_WORDS) * (isMobile ? 0.65 : 0.82);
-      const end = start + (isMobile ? 0.35 : 0.18);
+      const start = (idx / TOTAL_WORDS) * (isMobile ? 0.65 : 0.72);
+      const end = start + (isMobile ? 0.35 : 0.28);
       const local = Math.min(1, Math.max(0, (normalized - start) / (end - start)));
       const opacity = (isMobile ? 0.28 : 0.15) + local * (isMobile ? 0.72 : 0.85);
       el.style.setProperty('--word-opacity', opacity.toFixed(3));
@@ -86,7 +86,7 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start 85%', 'end 85%'],
+    offset: ['start 92%', 'center 48%'],
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
@@ -105,18 +105,18 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
         ref={sectionRef}
         id="opt2-about-us"
         aria-label="About Olympia Sports Bahrain"
-        className="mt-16 relative bg-white text-[#141414] border-y border-[#efefef] py-14 md:py-0 md:h-[195svh] md:px-5 scroll-mt-16"
+        className="mt-8 sm:mt-10 relative bg-white text-[#141414] border-y border-[#efefef] py-10 sm:py-12 md:py-14 px-4 sm:px-8 scroll-mt-16"
       >
-        <div className="w-full h-full flex flex-col items-center justify-center md:grid md:grid-cols-1 md:grid-rows-1 relative">
-          {/* Sticky Center Editorial Statement (Exact Vonder yH9Syq__stickyContent Architecture) */}
-          <div className="w-full flex flex-col items-center justify-center md:sticky md:top-0 md:h-[100svh] md:pt-14 md:col-start-1 md:row-start-1 md:self-start z-10 pointer-events-none">
-            <div className="pointer-events-auto flex flex-col items-center max-w-[960px] mx-auto px-4 md:px-5">
+        <div className="max-w-[1440px] mx-auto flex flex-col items-center relative">
+          {/* Center Editorial Statement */}
+          <div className="w-full flex flex-col items-center">
+            <div className="flex flex-col items-center max-w-[840px] mx-auto">
               {/* Unmodified Olympia Sports Logo Mark & Eyebrow */}
-              <div className="mb-6 md:mb-8 flex flex-col items-center gap-2">
+              <div className="mb-4 md:mb-5 flex flex-col items-center gap-1.5">
                 <img
                   src={OLYMPIA_ASSETS.logo}
                   alt="Olympia Sports"
-                  className="h-9 sm:h-11 w-auto object-contain"
+                  className="h-9 sm:h-10 w-auto object-contain"
                 />
                 <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#848484]">
                   ABOUT US · ESTABLISHED 1987
@@ -353,7 +353,7 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
               </div>
 
               {/* Subtle Action Row Below Statement */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
                 <button
                   type="button"
                   onClick={() => onOpenInfoPage('about-us')}
@@ -371,14 +371,14 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
               </div>
             </div>
 
-            {/* Mobile Tagline (Matching Vonder yH9Syq__tagline) */}
-            <p className="md:hidden font-editorial text-xs text-[#555555] text-center mt-10 mb-3">
+            {/* Mobile Tagline */}
+            <p className="md:hidden font-editorial text-xs text-[#555555] text-center mt-5 mb-3">
               Explore our Bahrain heritage.
             </p>
           </div>
 
-          {/* Bottom-Left Sticky Preview Card (Matching Vonder yH9Syq__videoSticky & c6j5Aa) */}
-          <div className="w-[264px] md:w-[275px] mx-auto md:mx-0 md:ml-1 md:mb-6 md:sticky md:top-[calc(100svh-248px)] md:col-start-1 md:row-start-1 md:place-self-start z-20 pointer-events-auto">
+          {/* Bottom-Left Heritage Preview Card */}
+          <div className="w-[264px] md:w-[235px] lg:w-[250px] mx-auto md:mx-0 mt-1 md:mt-5 xl:-mt-8 self-center md:self-start z-20">
             <button
               type="button"
               onClick={() => {
@@ -416,8 +416,8 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
                 </div>
               </div>
 
-              {/* Uppercase Caption Underneath (Hidden on Mobile just like Vonder, Visible on Desktop) */}
-              <div className="hidden md:block pt-2.5 h-[34px]">
+              {/* Uppercase Caption Underneath */}
+              <div className="hidden md:block pt-2">
                 <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#141414] whitespace-nowrap">
                   OUR HERITAGE <em className="not-italic opacity-50">(EST. 1987)</em>
                 </p>

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 
 export const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -13,8 +13,9 @@ interface AnimatedTitleProps {
 }
 
 /**
- * Masked editorial line-by-line / word-by-word reveal animation for titles.
- * Uses only compositor transforms (translateY + opacity) and respects reducedMotion.
+ * Masked editorial line-by-line reveal animation for titles.
+ * Observes the outer heading container so dynamic line updates and scrolled positions
+ * always animate reliably into view.
  */
 export const AnimatedTitle: React.FC<AnimatedTitleProps> = ({
   lines,
@@ -25,22 +26,20 @@ export const AnimatedTitle: React.FC<AnimatedTitleProps> = ({
   staggerDelay = 0.08,
 }) => {
   const Tag = as;
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const isInView = useInView(headingRef, { once: true });
+  const visible = immediate || isInView;
 
   return (
-    <Tag className={className}>
+    <Tag ref={headingRef} className={className}>
       {lines.map((line, idx) => (
         <span key={`${line}-${idx}`} className="block overflow-hidden">
           <motion.span
             className={`block ${idx === 0 && italicFirstLine ? 'italic font-normal' : ''}`}
             initial={{ y: '105%', opacity: 0 }}
-            {...(immediate
-              ? { animate: { y: '0%', opacity: 1 } }
-              : {
-                  whileInView: { y: '0%', opacity: 1 },
-                  viewport: { once: true, amount: 0.25 },
-                })}
+            animate={visible ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
             transition={{
-              duration: 0.65,
+              duration: 0.6,
               delay: idx * staggerDelay,
               ease: LUXURY_EASE,
             }}
@@ -69,13 +68,16 @@ export const RevealBlock: React.FC<RevealBlockProps> = ({
   delay = 0,
   yOffset = 22,
 }) => {
+  const blockRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(blockRef, { once: true });
+
   return (
     <motion.div
+      ref={blockRef}
       className={className}
       initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.6, delay, ease: LUXURY_EASE }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
+      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
     >
       {children}
     </motion.div>

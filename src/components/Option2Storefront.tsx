@@ -463,7 +463,7 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
         </section>
 
         {/* 4. SHOP BY CATEGORY (4-Column Rounded Cards + Centered < 1 / 2 > Pagination) */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10">
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
           <RevealBlock className="mb-6">
             <AnimatedTitle
               as="h2"
@@ -520,97 +520,76 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
           </div>
         </section>
 
-        {/* 5. NEW ARRIVALS HORIZONTAL PRODUCT SLIDER (With Department Underline Tabs + Arrows + View All) */}
-        <section id="opt2-new-arrivals" className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 sm:pt-16">
-          <RevealBlock className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div className="min-w-0 w-full sm:w-auto">
-              <div className="flex items-center justify-between gap-4">
-                <AnimatedTitle
-                  as="h2"
-                  lines={['NEW ARRIVALS']}
-                  className="font-editorial uppercase text-2xl sm:text-3xl tracking-[0.03em] text-[#141414]"
-                />
-                <div className="flex sm:hidden items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => scrollTrack(bestSellerRef, 'left')}
-                    aria-label="Scroll New Arrivals left"
-                    className="w-8 h-8 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollTrack(bestSellerRef, 'right')}
-                    aria-label="Scroll New Arrivals right"
-                    className="w-8 h-8 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center gap-4 sm:gap-6 border-b border-[#efefef] overflow-x-auto no-scrollbar max-w-full">
-                {(['All', 'Men', 'Women', 'Kids', 'Fitness Equipment'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => {
-                      setBestSellerTab(tab);
-                      bestSellerRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-                    }}
-                    className={`pb-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 border-b-2 transition-colors ${
-                      bestSellerTab === tab
-                        ? 'border-black text-black'
-                        : 'border-transparent text-[#848484] hover:text-black'
-                    }`}
-                  >
-                    {tab === 'All' ? 'NEW ARRIVALS' : tab.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollTrack(bestSellerRef, 'left')}
-                aria-label="Scroll New Arrivals left"
-                className="w-9 h-9 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTrack(bestSellerRef, 'right')}
-                aria-label="Scroll New Arrivals right"
-                className="w-9 h-9 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+        {/* 5. NEW ARRIVALS HORIZONTAL PRODUCT SLIDER (Side Left/Right Arrows + Department Underline Tabs + View All) */}
+        <section id="opt2-new-arrivals" className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-10">
+          <RevealBlock className="mb-5">
+            <AnimatedTitle
+              as="h2"
+              lines={['NEW ARRIVALS']}
+              className="font-editorial uppercase text-2xl sm:text-3xl tracking-[0.03em] text-[#141414]"
+            />
+            <div className="mt-3 flex items-center gap-4 sm:gap-6 border-b border-[#efefef] overflow-x-auto no-scrollbar max-w-full">
+              {(['All', 'Men', 'Women', 'Kids', 'Fitness Equipment'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => {
+                    setBestSellerTab(tab);
+                    bestSellerRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                  }}
+                  className={`pb-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 border-b-2 transition-colors ${
+                    bestSellerTab === tab
+                      ? 'border-black text-black'
+                      : 'border-transparent text-[#848484] hover:text-black'
+                  }`}
+                >
+                  {tab === 'All' ? 'NEW ARRIVALS' : tab.toUpperCase()}
+                </button>
+              ))}
             </div>
           </RevealBlock>
 
-          <div
-            ref={bestSellerRef}
-            className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
-          >
-            {bestSellerItems.map((product) => (
-              <div
-                key={product.id}
-                className="w-[64vw] max-w-[235px] sm:max-w-none sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
-              >
-                <ProductCard
-                  product={product}
-                  isWishlisted={wishlist.includes(product.id)}
-                  onToggleWishlist={onToggleWishlist}
-                  onSelectProduct={onSelectProduct}
-                  onQuickAdd={onQuickAdd}
-                />
-              </div>
-            ))}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => scrollTrack(bestSellerRef, 'left')}
+              aria-label="Scroll New Arrivals left"
+              className="absolute left-1 sm:left-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div
+              ref={bestSellerRef}
+              className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+            >
+              {bestSellerItems.map((product) => (
+                <div
+                  key={product.id}
+                  className="w-[64vw] max-w-[235px] sm:max-w-none sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
+                >
+                  <ProductCard
+                    product={product}
+                    isWishlisted={wishlist.includes(product.id)}
+                    onToggleWishlist={onToggleWishlist}
+                    onSelectProduct={onSelectProduct}
+                    onQuickAdd={onQuickAdd}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollTrack(bestSellerRef, 'right')}
+              aria-label="Scroll New Arrivals right"
+              className="absolute right-1 sm:right-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-6 text-center">
             <button
               type="button"
               onClick={() => handleNavDepartment('All')}
@@ -627,45 +606,20 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
           onSelectDepartment={(dept) => handleNavDepartment(dept)}
         />
 
-        {/* 7. SPECIAL OFFERS & FEATURED COLLECTION (2-Row Horizontal Slider with Navigation Arrows) */}
+        {/* 7. SPECIAL OFFERS & FEATURED COLLECTION (2-Row Horizontal Slider with Left/Right Side Arrows) */}
         <section
           ref={catalogSectionRef}
           id="opt2-catalog"
-          className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 sm:pt-16 scroll-mt-20"
+          className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-10 scroll-mt-20"
         >
-          <RevealBlock className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4 sm:mb-6">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#bf3334]">
-                  UP TO 71% OFF · BAHRAIN
-                </p>
-                <AnimatedTitle
-                  as="h2"
-                  lines={['SPECIAL OFFERS &', 'FEATURED COLLECTION']}
-                  className="mt-1 font-editorial uppercase text-2xl sm:text-3xl tracking-[0.03em] text-[#141414]"
-                />
-              </div>
-              <div className="flex sm:hidden items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(offersSliderRef, 'left')}
-                  aria-label="Scroll Special Offers left"
-                  className="w-8 h-8 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(offersSliderRef, 'right')}
-                  aria-label="Scroll Special Offers right"
-                  className="w-8 h-8 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+          <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+            <AnimatedTitle
+              as="h2"
+              lines={['SPECIAL OFFERS &', 'FEATURED COLLECTION']}
+              className="font-editorial uppercase text-2xl sm:text-3xl tracking-[0.03em] text-[#141414]"
+            />
 
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <div className="hidden md:flex items-center gap-2 shrink-0">
               {(['All', 'Men', 'Women', 'Kids', 'Fitness Equipment'] as const).map((dept) => (
                 <button
                   key={dept}
@@ -674,7 +628,7 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
                     onSelectDepartment(dept);
                     offersSliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
                   }}
-                  className={`hidden md:inline-block px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] border transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] border transition-colors ${
                     activeDepartment === dept
                       ? 'bg-black text-white border-black'
                       : 'bg-white text-[#555555] border-[#e5e5e5] hover:border-black'
@@ -683,22 +637,6 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
                   {dept === 'All' ? 'SPECIAL OFFERS' : dept.toUpperCase()}
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => scrollTrack(offersSliderRef, 'left')}
-                aria-label="Scroll Special Offers left"
-                className="w-9 h-9 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors ml-2"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTrack(offersSliderRef, 'right')}
-                aria-label="Scroll Special Offers right"
-                className="w-9 h-9 rounded-full border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
             </div>
           </RevealBlock>
 
@@ -723,27 +661,47 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
             ))}
           </div>
 
-          {/* Strictly 2 Rows Horizontal Track with Consistent Card Sizes & Alignment */}
-          <div
-            ref={offersSliderRef}
-            className="grid grid-rows-2 grid-flow-col auto-cols-[64vw] sm:auto-cols-[245px] lg:auto-cols-[265px] gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
-          >
-            {specialOffersItems.map((product) => (
-              <div key={product.id} className="h-full snap-start">
-                <ProductCard
-                  product={product}
-                  isWishlisted={wishlist.includes(product.id)}
-                  onToggleWishlist={onToggleWishlist}
-                  onSelectProduct={onSelectProduct}
-                  onQuickAdd={onQuickAdd}
-                />
-              </div>
-            ))}
+          {/* Strictly 2 Rows Horizontal Track with Side Left/Right Arrows */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => scrollTrack(offersSliderRef, 'left')}
+              aria-label="Scroll Special Offers left"
+              className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div
+              ref={offersSliderRef}
+              className="grid grid-rows-2 grid-flow-col auto-cols-[64vw] sm:auto-cols-[245px] lg:auto-cols-[265px] gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+            >
+              {specialOffersItems.map((product) => (
+                <div key={product.id} className="h-full snap-start">
+                  <ProductCard
+                    product={product}
+                    isWishlisted={wishlist.includes(product.id)}
+                    onToggleWishlist={onToggleWishlist}
+                    onSelectProduct={onSelectProduct}
+                    onQuickAdd={onQuickAdd}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollTrack(offersSliderRef, 'right')}
+              aria-label="Scroll Special Offers right"
+              className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-[#cccccc] shadow-md hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
 
         {/* 8. STORE & SERVICE HIGHLIGHTS (4-Column Cards Matching Option 2 Lower Grid) */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-10">
           <RevealBlock className="mb-6">
             <AnimatedTitle
               as="h2"
@@ -813,7 +771,7 @@ export const Option2Storefront: React.FC<Option2StorefrontProps> = ({
       </main>
 
       {/* 9. LIGHT WARM-GRAY FOOTER (Desktop 4-Col + Mobile Plus/Minus Accordion + Transparent Payment Strip) */}
-      <footer className="mt-14 sm:mt-16 bg-[#f4f4f2] border-t border-[#e5e5e5] text-[#141414]">
+      <footer className="mt-10 sm:mt-12 bg-[#f4f4f2] border-t border-[#e5e5e5] text-[#141414]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 pb-8 md:py-14">
           {/* Desktop & Tablet 4-Column Grid */}
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-10">
