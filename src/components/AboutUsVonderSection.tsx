@@ -71,15 +71,15 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
     const normalized = prefersReduced
       ? 1
       : isMobile
-      ? Math.min(1, Math.max(0, (progress - 0.05) / 0.45))
+      ? Math.min(1, Math.max(0, (progress - 0.02) / 0.34))
       : Math.min(1, Math.max(0, (progress - 0.06) / 0.72));
 
     wordRefs.current.forEach((el, idx) => {
       if (!el) return;
-      const start = (idx / TOTAL_WORDS) * 0.82;
-      const end = start + 0.18;
+      const start = (idx / TOTAL_WORDS) * (isMobile ? 0.65 : 0.82);
+      const end = start + (isMobile ? 0.35 : 0.18);
       const local = Math.min(1, Math.max(0, (normalized - start) / (end - start)));
-      const opacity = 0.15 + local * 0.85;
+      const opacity = (isMobile ? 0.28 : 0.15) + local * (isMobile ? 0.72 : 0.85);
       el.style.setProperty('--word-opacity', opacity.toFixed(3));
     });
   };
@@ -197,7 +197,7 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
                     <span className="relative z-10">1987,</span>
                     <span
                       aria-hidden="true"
-                      className="hidden md:block absolute left-0 bottom-[2px] w-full h-[1px] bg-current pointer-events-none"
+                      className="block absolute left-0 bottom-[1px] md:bottom-[2px] w-full h-[1px] bg-current/60 md:bg-current pointer-events-none"
                     />
                   </span>
                 </span>{' '}
@@ -266,7 +266,7 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
                     <span className="relative z-10">Sports industry</span>
                     <span
                       aria-hidden="true"
-                      className="hidden md:block absolute left-0 bottom-[2px] w-full h-[1px] bg-current pointer-events-none"
+                      className="block absolute left-0 bottom-[1px] md:bottom-[2px] w-full h-[1px] bg-current/60 md:bg-current pointer-events-none"
                     />
                   </span>
 
@@ -327,7 +327,7 @@ export const AboutUsVonderSection: React.FC<AboutUsVonderSectionProps> = ({
                     <span className="relative z-10">Kingdom of Bahrain.</span>
                     <span
                       aria-hidden="true"
-                      className="hidden md:block absolute left-0 bottom-[2px] w-full h-[1px] bg-current pointer-events-none"
+                      className="block absolute left-0 bottom-[1px] md:bottom-[2px] w-full h-[1px] bg-current/60 md:bg-current pointer-events-none"
                     />
                   </span>
 

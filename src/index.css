@@ -13,11 +13,13 @@
     --brand-sale: #bf3334;
   }
 
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     color: var(--brand-ink);
     background-color: #ffffff;
+    overflow-x: clip;
   }
 
   h1, .font-editorial {

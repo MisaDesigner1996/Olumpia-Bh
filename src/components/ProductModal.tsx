@@ -56,7 +56,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         </button>
 
         {/* Left: Product Gallery */}
-        <div className="bg-[#f6f6f6] p-8 flex items-center justify-center min-h-[320px] md:min-h-[460px] relative">
+        <div className="bg-[#f6f6f6] p-6 sm:p-8 flex items-center justify-center min-h-[240px] sm:min-h-[300px] md:min-h-[460px] relative">
           {product.discountPercent && (
             <span className="absolute top-4 left-4 bg-[#bf3334] text-white text-xs font-bold tracking-[0.08em] px-2.5 py-1 tabular-nums">
               -{product.discountPercent}% · SALE
@@ -179,10 +179,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-[#555555] pt-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#555555] pt-1">
               <span className="flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5" />
-                Free delivery around Bahrain on all orders over BD 50!
+                <Truck className="w-3.5 h-3.5 shrink-0" />
+                <span>Free delivery around Bahrain on all orders over BD 50!</span>
               </span>
               <a
                 href={product.originalUrl}

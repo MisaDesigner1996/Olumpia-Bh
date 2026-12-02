@@ -9,6 +9,8 @@ import {
   ChevronDown,
   Phone,
   MapPin,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import {
   ANNOUNCEMENT_TEXT,
@@ -59,6 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [hoveredDept, setHoveredDept] = useState<NavDepartment | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobileDept, setExpandedMobileDept] = useState<string | null>('Men');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
@@ -176,9 +179,9 @@ export const Header: React.FC<HeaderProps> = ({
     >
       {/* TIER 1: Slim White Utility Bar (Exact Reference Top Strip) */}
       <div className="border-b border-[#efefef] bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-8 flex items-center justify-between gap-4 text-[11px] text-[#333333]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-8 flex items-center justify-between gap-2 sm:gap-4 text-[11px] text-[#333333]">
           {/* Top-Left Brand Links */}
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -577,42 +580,75 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="p-5 space-y-6 flex-1">
-              <div className="space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#848484]">
+              <div className="space-y-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#848484] pb-2">
                   Departments
                 </p>
-                {NAV_DEPARTMENTS.map((dept) => (
-                  <div key={dept.label} className="border-b border-[#efefef] pb-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectDepartment(dept.department);
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between text-sm font-semibold uppercase tracking-[0.1em] ${
-                        dept.department === 'Offers' ? 'text-[#bf3334]' : 'text-black'
-                      }`}
-                    >
-                      <span>{dept.label}</span>
-                      <span className="text-xs font-normal text-[#848484]">View All</span>
-                    </button>
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
-                      {dept.groups.map((g) => (
+                {NAV_DEPARTMENTS.map((dept) => {
+                  const isExpanded = expandedMobileDept === dept.label;
+                  return (
+                    <div key={dept.label} className="border-b border-[#efefef]">
+                      <div className="flex items-center justify-between min-h-[46px]">
                         <button
-                          key={g.heading}
                           type="button"
                           onClick={() => {
-                            onSelectDepartment(dept.department, g.heading);
+                            onSelectDepartment(dept.department);
                             setMobileMenuOpen(false);
                           }}
-                          className="text-xs text-[#555555] hover:text-black"
+                          className={`flex-1 text-left py-2.5 text-sm font-semibold uppercase tracking-[0.1em] ${
+                            dept.department === 'Offers' ? 'text-[#bf3334]' : 'text-black'
+                          }`}
                         >
-                          {g.heading}
+                          {dept.label}
                         </button>
-                      ))}
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-label={`Toggle ${dept.label} categories`}
+                          onClick={() =>
+                            setExpandedMobileDept((prev) =>
+                              prev === dept.label ? null : dept.label
+                            )
+                          }
+                          className="p-2.5 -mr-2 text-[#555555] hover:text-black"
+                        >
+                          {isExpanded ? (
+                            <Minus className="w-4 h-4" />
+                          ) : (
+                            <Plus className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
+                      {isExpanded && (
+                        <div className="pb-3 pl-2 flex flex-wrap gap-x-4 gap-y-2">
+                          {dept.groups.map((g) => (
+                            <button
+                              key={g.heading}
+                              type="button"
+                              onClick={() => {
+                                onSelectDepartment(dept.department, g.heading);
+                                setMobileMenuOpen(false);
+                              }}
+                              className="text-xs text-[#555555] hover:text-black py-0.5"
+                            >
+                              {g.heading}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectDepartment(dept.department);
+                              setMobileMenuOpen(false);
+                            }}
+                            className="text-xs font-semibold text-black underline underline-offset-4 py-0.5"
+                          >
+                            View All
+                          </button>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="space-y-2.5 text-xs text-[#555555]">

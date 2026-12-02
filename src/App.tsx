@@ -228,8 +228,8 @@ export default function App() {
           >
             <div className="max-w-[1440px] mx-auto relative grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[460px] lg:min-h-[540px]">
               {/* Left 50%: Full-bleed Campaign Photography with subtle scroll parallax */}
-              <div className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-[540px] overflow-hidden">
-                <motion.div style={{ y: heroImageY }} className="w-full h-[108%] -mt-[4%]">
+              <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-[420px] lg:min-h-[540px] overflow-hidden">
+                <motion.div style={{ y: heroImageY }} className="w-full h-full lg:h-[108%] lg:-mt-[4%]">
                   <ResilientImage
                     src={EDITORIAL_ASSETS.heroSeasonSale}
                     alt="Olympia Sports Bahrain Season Sale"
@@ -562,12 +562,12 @@ export default function App() {
             <div className="relative">
               <div
                 ref={newArrivalsRef}
-                className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+                className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
               >
                 {newArrivals.map((product) => (
                   <div
                     key={product.id}
-                    className="w-[220px] sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
+                    className="w-[64vw] max-w-[235px] sm:max-w-none sm:w-[245px] lg:w-[265px] shrink-0 snap-start"
                   >
                     <ProductCard
                       product={product}
@@ -624,8 +624,8 @@ export default function App() {
                 </div>
 
                 {/* Search, Sort & Horizontal Navigation Arrows */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="relative flex-1 sm:flex-initial">
+                <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+                  <div className="relative col-span-2 sm:col-span-1">
                     <Search className="w-3.5 h-3.5 text-[#848484] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="search"
@@ -637,7 +637,7 @@ export default function App() {
                   </div>
 
                   <div className="flex items-center gap-2 border border-[#cccccc] px-3 py-2 bg-white">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#555555]" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#555555] shrink-0" />
                     <select
                       aria-label="Sort products"
                       value={sortBy}
@@ -646,7 +646,7 @@ export default function App() {
                           e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'discount'
                         )
                       }
-                      className="text-xs font-medium text-[#141414] bg-transparent focus:outline-none"
+                      className="w-full text-xs font-medium text-[#141414] bg-transparent focus:outline-none"
                     >
                       <option value="featured">Featured</option>
                       <option value="discount">Biggest Discount</option>
@@ -661,7 +661,7 @@ export default function App() {
                       type="button"
                       onClick={() => scrollTrack(catalogSliderRef, 'left')}
                       aria-label="Scroll Special Offers & Featured Collection left"
-                      className="w-10 h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
+                      className="w-9 h-9 sm:w-10 sm:h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -669,7 +669,7 @@ export default function App() {
                       type="button"
                       onClick={() => scrollTrack(catalogSliderRef, 'right')}
                       aria-label="Scroll Special Offers & Featured Collection right"
-                      className="w-10 h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
+                      className="w-9 h-9 sm:w-10 sm:h-10 border border-[#cccccc] hover:border-black hover:bg-black hover:text-white flex items-center justify-center bg-white transition-colors"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -702,7 +702,7 @@ export default function App() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 text-xs">
+                <div className="flex items-center gap-2 text-xs overflow-x-auto no-scrollbar pb-0.5">
                   {(['All', 'Footwear', 'Apparel', 'Equipment'] as const).map((type) => (
                     <button
                       key={type}
@@ -711,7 +711,7 @@ export default function App() {
                         setActiveType(type);
                         catalogSliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
                       }}
-                      className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-colors ${
+                      className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap shrink-0 transition-colors ${
                         activeType === type
                           ? 'bg-[#f6f6f6] text-black border border-black'
                           : 'text-[#848484] hover:text-black'
@@ -746,7 +746,7 @@ export default function App() {
                 <div className="relative">
                   <div
                     ref={catalogSliderRef}
-                    className="grid grid-rows-2 grid-flow-col auto-cols-[220px] sm:auto-cols-[245px] lg:auto-cols-[265px] gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
+                    className="grid grid-rows-2 grid-flow-col auto-cols-[64vw] sm:auto-cols-[245px] lg:auto-cols-[265px] gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2 scroll-smooth snap-x snap-mandatory"
                   >
                     {filteredProducts.map((product) => (
                       <div key={product.id} className="h-full snap-start">
@@ -837,7 +837,7 @@ export default function App() {
       <div
         role="group"
         aria-label="Design layout options"
-        className="fixed bottom-4 left-4 z-50 bg-black text-white shadow-xl border border-white/15 flex items-center p-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
+        className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-50 bg-black text-white shadow-xl border border-white/15 flex items-center p-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
       >
         <button
           type="button"
@@ -845,7 +845,7 @@ export default function App() {
             setDesignOption('option1');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`px-3 py-2 transition-colors ${
+          className={`px-2.5 sm:px-3 py-1.5 sm:py-2 transition-colors ${
             designOption === 'option1' ? 'bg-white text-black' : 'text-white/80 hover:text-white'
           }`}
         >
@@ -857,7 +857,7 @@ export default function App() {
             setDesignOption('option2');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`px-3 py-2 transition-colors ${
+          className={`px-2.5 sm:px-3 py-1.5 sm:py-2 transition-colors ${
             designOption === 'option2' ? 'bg-white text-black' : 'text-white/80 hover:text-white'
           }`}
         >
@@ -917,9 +917,9 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 bg-black text-white px-5 py-3 text-xs font-medium tracking-[0.06em] shadow-xl border border-white/15 flex items-center gap-4"
+          className="fixed bottom-16 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-5 z-50 bg-black text-white px-4 sm:px-5 py-3 text-xs font-medium tracking-[0.06em] shadow-xl border border-white/15 flex items-center justify-between sm:justify-start gap-4"
         >
-          <span>{toastMessage}</span>
+          <span className="truncate">{toastMessage}</span>
           {toastMessage.includes('Shopping Bag') && (
             <button
               type="button"
@@ -927,7 +927,7 @@ export default function App() {
                 setToastMessage(null);
                 setIsCartOpen(true);
               }}
-              className="underline font-bold uppercase tracking-[0.1em]"
+              className="underline font-bold uppercase tracking-[0.1em] shrink-0"
             >
               VIEW BAG
             </button>
